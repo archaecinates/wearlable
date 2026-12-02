@@ -2,6 +2,45 @@ html, body {
     background-color: #ebeef0;
 }
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 50px;
+    position: sticky;
+}
+
+.nav-logo img {
+    width: 120px;
+    height: auto;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: black;
+}
+
+.nav-login a {
+    text-decoration: none;
+    color: black;
+}
+
 ul{
     list-style: none;
     display: flex;

@@ -8,14 +8,23 @@
 </head>
 <body>
     <header>
-        <nav>
-            <ul>
-                <li><a href="/login">Login</a></li>
-                <li><a href="/dashboard">Home</a></li>
-                <li><a href="/chart">Chart</a></li>
-                <li><a href="/history">History</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <a href="/dashboard">
+                <img src="logo.png" alt="WearLable">
+            </a>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="/chart">Cart</a></li>
+            <li><a href="/history">History</a></li>
+        </ul>
+
+        <div class="nav-login">
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+</header>
 </body>
 </html>
