@@ -1,5 +1,14 @@
+:root {
+    --background: #f7f1f1;
+    --primary: #51473E;
+    --secondary: #bfb09b;
+    --text: #948170;
+    --h1: "oswald", sans-serif;
+    --p: "poppins", sans-serif;
+}
+
 html, body {
-    background-color: #ebeef0;
+    background-color: var(--background);
 }
 
 * {
@@ -12,48 +21,79 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 15px 50px;
-    position: sticky;
+    padding: 15px 6%;
+    position: relative;
+    width: 100%;
 }
 
 .nav-logo img {
-    width: 120px;
+    width: 100px;
+    max-width: 100%;
     height: auto;
+    display: block;
 }
 
 .nav-menu {
     display: flex;
-    gap: 40px;
+    align-items: center;
+    margin-left: 232px;
+    gap: 35px;
     list-style: none;
-
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
 }
 
-.nav-menu a {
-    text-decoration: none;
-    color: black;
-}
-
+.nav-menu a,
 .nav-login a {
     text-decoration: none;
-    color: black;
+    color: var(--primary);
+    font-size: 14px;
 }
 
-ul{
-    list-style: none;
-    display: flex;
-    padding: 0;
-    margin-right: auto;
+.nav-login {
+    margin-left: auto;
 }
 
-li {
-    list-style: none;
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: var(--primary);
 }
 
-li a {
-    margin-right: 20px;
-    text-decoration: none;
-    color: #000;
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 5%;
+    }
+
+    .nav-logo img {
+        width: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--background);
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        padding: 25px 0;
+        z-index: 100;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-login {
+        margin-left: 20px;
+    }
 }
