@@ -1,9 +1,17 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $products = DB::table('products')->get();
+
+    return view('dashboard', compact('products'));
+});
+
+Route::get('/cart', function () {
+    return view('cart');
 });
 
 Route::get('/checkout', function () {
