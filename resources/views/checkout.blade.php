@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WearLable</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/checkout.css') }}">
 </head>
 <body>
     <header>
@@ -119,33 +119,41 @@
                     <section class="card summary-card">
                         <h2 class="summary-title">Your order.</h2>
 
-                        <div class="product-item">
-                            <img
-                                src="https://placehold.co/170x200/e9e9e2/333333?text=Product"
-                                alt="Basic T-Shirt"
-                                class="product-image">
+                       @forelse ($cartItems as $item)
+                            <div class="product-item">
+                                <img src="{{ asset('img/' . $item->image) }}" alt="{{ $item->nama }}" class="product-image">
 
                             <div class="product-details">
-                                <h3>Basic T-Shirt</h3>
-                                <p>Black / Size M</p>
-                                <p>Qty: 1</p>
-                                <div class="product-price">Rp120.000</div>
+                                <h3>{{ $item->nama }}</h3>
+                                <p>Qty: {{ $item->quantity }}</p>
+
+                            <div class="product-price">
+                                Rp{{ number_format($item->harga * $item->quantity, 0, ',', '.') }}
                             </div>
                         </div>
+                    </div>
+                    @empty
+                    <p>Keranjang kamu masih kosong.</p>
+                    @endforelse
 
-                        <div class="summary-row">
+                       <div class="summary-row">
                             <span>Subtotal</span>
-                            <span>Rp120.000</span>
+                            <span>Rp{{ number_format($cartItems->sum('harga'), 0, ',', '.') }}</span>
                         </div>
 
-                        <div class="summary-row">
+                       @php
+                            $shipping = 10000;
+                            $grandTotal = $total + $shipping;
+                        @endphp
+
+                          <div class="summary-row">
                             <span>Shipping</span>
-                            <span>Rp10.000</span>
+                            <span>Rp{{ number_format($shipping, 0, ',', '.') }}</span>
                         </div>
 
                         <div class="summary-total">
                             <span>Total</span>
-                            <strong>Rp130.000</strong>
+                            <span>Rp{{ number_format($grandTotal, 0, ',', '.') }}</span>
                         </div>
 
                         <button type="submit" class="btn-checkout">Buat Pesanan</button>
