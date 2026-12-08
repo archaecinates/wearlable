@@ -18,7 +18,8 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
+            $request->session()->put('login_at', now()->timestamp);
+            
             return redirect('/dashboard');
         }
 
