@@ -25,8 +25,15 @@
     </ul>
 
     <div class="nav-login">
-        <a href="/login">Login</a>
-    </div>
+    @auth
+        <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
+            @csrf
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    @else
+        <a href="{{ url('/login') }}">Login</a>
+    @endauth
+</div>
 </nav>
 </header>
 
@@ -163,5 +170,10 @@
             </div>
         </form>
     </main>
+    <footer>
+    <h2>WEARLABLE</h2>
+    <p>Fashion. Simple. Timeless.</p>
+    <p class="copyright">© 2026 WEARLABLE. ALL RIGHTS RESERVED.</p>
+</footer>
 </body>
 </html>

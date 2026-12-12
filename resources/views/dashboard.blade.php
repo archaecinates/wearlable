@@ -5,24 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WearLable - Home</title>
+    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 
-<header>
-    <button id="menuToggle">☰</button>
-    <a href="/dashboard" class="logo">WEARLABLE</a>
-
-    <nav id="mainNav">
-        <a href="#new">NEW IN</a>
-        <a href="#collection">COLLECTION</a>
-        <a href="#about">ABOUT</a>
-    </nav>
-
-    <div class="header-right">
-        <a href="/cart">CART (<span id="cartCount">0</span>)</a>
-        <a href="/history">HISTORY</a>
+ <header>
+   <nav class="navbar">
+    <div class="nav-logo">
+        <a href="/dashboard">
+            <img src="{{ asset('img/logo.png') }}" alt="WearLable">
+        </a>
     </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+    <ul class="nav-menu" id="navMenu">
+        <li><a href="/dashboard">Home</a></li>
+        <li><a href="/cart">Cart</a></li>
+        <li><a href="/history">History</a></li>
+
+        <li class="nav-login-mobile">
+                @auth
+                    <form action="{{ url('/logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ url('/login') }}">Login</a>
+                @endauth
+            </li>
+    </ul>
+
+   <div class="nav-login">
+    @auth
+        <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
+            @csrf
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    @else
+        <a href="{{ url('/login') }}">Login</a>
+    @endauth
+</div>
+</nav>
 </header>
 
 <section class="hero" id="new">
@@ -144,14 +169,10 @@
 
 <footer>
     <h2>WEARLABLE</h2>
-    <p>Modern essentials for everyday living.</p>
-    <a href="/dashboard">HOME</a>
-    <a href="/cart">CART</a>
-    <a href="/history">HISTORY</a>
-    <p>© 2026 WEARLABLE. ALL RIGHTS RESERVED.</p>
+    <p>Fashion. Simple. Timeless.</p>
+    <p class="copyright">© 2026 WEARLABLE. ALL RIGHTS RESERVED.</p>
 </footer>
 
-<!-- NOTIFIKASI ADD TO CART -->
 <div id="toast" class="toast">
     <div class="toast-icon">✓</div>
 
@@ -165,17 +186,34 @@
 
 <script>
 
-// AMBIL DATA KERANJANG
+    (function () {
+        const toggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('navMenu');
+
+        function setOpen(open) {
+            menu.classList.toggle('active', open);
+            toggle.textContent = open ? '✕' : '☰';
+            toggle.setAttribute('aria-expanded', open);
+            toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+        }
+
+        toggle.addEventListener('click', function () {
+            setOpen(!menu.classList.contains('active'));
+        });
+
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 768) setOpen(false);
+        });
+    })();
+
 function getCart() {
     return JSON.parse(localStorage.getItem('wearlableCart')) || [];
 }
 
-// SIMPAN DATA KERANJANG
 function saveCart(cart) {
     localStorage.setItem('wearlableCart', JSON.stringify(cart));
 }
 
-// TAMBAHKAN PRODUK KE KERANJANG
 function addToCart(product) {
 
     let cart = getCart();
@@ -213,7 +251,6 @@ function addToCart(product) {
     showToast(product.name + ' berhasil ditambahkan ke keranjang.');
 }
 
-// TOMBOL TAMBAH KE KERANJANG
 document.querySelectorAll('.add-cart[data-id]').forEach(button => {
 
     button.addEventListener('click', function() {
@@ -233,40 +270,28 @@ document.querySelectorAll('.add-cart[data-id]').forEach(button => {
 
 });
 
-// HITUNG JUMLAH BARANG
 function updateCartCount() {
-
     const cart = getCart();
-
     const total = cart.reduce((sum, item) => {
         return sum + Number(item.qty);
     }, 0);
-
     document.getElementById('cartCount').textContent = total;
 }
 
-// TAMPILKAN NOTIFIKASI
 function showToast(message) {
-
     const toast = document.getElementById('toast');
-
     document.getElementById('toastMessage').innerText = message;
-
     toast.classList.add('show');
-
     clearTimeout(window.toastTimer);
-
     window.toastTimer = setTimeout(function() {
         closeToast();
     }, 3000);
 }
 
-// TUTUP NOTIFIKASI
 function closeToast() {
     document.getElementById('toast').classList.remove('show');
 }
 
-// MENU MOBILE
 const menuToggle = document.getElementById('menuToggle');
 const mainNav = document.getElementById('mainNav');
 
@@ -274,10 +299,8 @@ menuToggle.addEventListener('click', function() {
     mainNav.classList.toggle('show');
 });
 
-// JALANKAN SAAT HALAMAN DIBUKA
 updateCartCount();
 
 </script>
-
 </body>
 </html>

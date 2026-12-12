@@ -29,7 +29,7 @@
     </div>
 </nav>
 </header>
-<!-- ISI = name, email,password -->
+
 <main class = "login-container">
     <div class = "login-card">
         <div class="login-heading">
