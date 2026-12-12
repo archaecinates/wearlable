@@ -1,42 +1,22 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keranjang - WearLable</title>
-    <link rel=stylesheet href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/cart.css') }}">
 </head>
 <body>
 
- <header>
-   <nav class="navbar">
-    <div class="nav-logo">
-        <a href="/dashboard">
-            <img src="{{ asset('img/logo.png') }}" alt="WearLable">
-        </a>
-    </div>
+<header class="header">
+    <a href="/dashboard" class="logo">WEARLABLE</a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-
-    <ul class="nav-menu" id="navMenu">
-        <li><a href="/dashboard">Home</a></li>
-        <li><a href="/cart">Cart</a></li>
-        <li><a href="/history">History</a></li>
-    </ul>
-
-    <div class="nav-login">
-    @auth
-        <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
-            @csrf
-            <button type="submit" class="logout-btn">Logout</button>
-        </form>
-    @else
-        <a href="{{ url('/login') }}">Login</a>
-    @endauth
-</div>
-</nav>
+    <nav>
+        <a href="/dashboard">Home</a>
+        <a href="/dashboard">Shop</a>
+        <a href="/history">History</a>
+        <a href="/cart">Keranjang</a>
+    </nav>
 </header>
 
 <main class="container">
@@ -46,11 +26,9 @@
 
     <div class="cart-layout">
 
-        <!-- DAFTAR PRODUK -->
         <section class="cart-items" id="cartItems">
         </section>
 
-        <!-- RINGKASAN PESANAN -->
         <aside class="summary">
             <h2>RINGKASAN PESANAN</h2>
 
@@ -102,13 +80,15 @@
     function saveCart(cart) {
         localStorage.setItem("wearlableCart", JSON.stringify(cart));
     }
-
     function displayCart() {
+
         const cart = getCart();
         const cartItems = document.getElementById("cartItems");
+
         cartItems.innerHTML = "";
 
         if (cart.length === 0) {
+
             cartItems.innerHTML = `
                 <div class="empty-cart">
                     <h2>Keranjang Kamu Masih Kosong</h2>
@@ -122,13 +102,15 @@
             updateTotal();
             return;
         }
-
         cart.forEach((item, index) => {
 
             const cartItem = document.createElement("div");
+
             cartItem.className = "cart-item";
+
             cartItem.innerHTML = `
                 <img src="${item.image}" alt="${item.name}">
+
                 <div class="product-info">
                     <h3>${item.name}</h3>
                     <p>Warna: ${item.color} | Ukuran: ${item.size}</p>
@@ -151,13 +133,15 @@
             `;
 
             cartItems.appendChild(cartItem);
+
         });
 
         updateTotal();
     }
-
     function changeQty(index, amount) {
+
         let cart = getCart();
+
         cart[index].qty += amount;
 
         if (cart[index].qty < 1) {
@@ -167,17 +151,21 @@
         saveCart(cart);
         displayCart();
     }
-
     function removeItem(index) {
+
         let cart = getCart();
+
         cart.splice(index, 1);
+
         saveCart(cart);
         displayCart();
     }
-
     function updateTotal() {
+
         const cart = getCart();
+
         let subtotal = 0;
+
         cart.forEach(item => {
             subtotal += item.price * item.qty;
         });
@@ -191,10 +179,12 @@
             formatRupiah(shipping);
 
         document.getElementById("total").textContent =
+    
             formatRupiah(subtotal + shipping);
     }
     displayCart();
 
 </script>
+
 </body>
 </html>
